@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>calculate complex interest</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body>
+        <h1 class="text-center">Enter Principle</h1>
+        <div class="d-flex justify-content-center align-items-center">
+            <input id="pri" type="number">
+        </div>
+        <h1 class="text-center">Enter rate</h1>
+        <div class="d-flex align-items-center justify-content-center">
+             <input id="rate" type="number">
+        </div>
+        <h1 class="text-center">Enter time</h1>
+        <div class="d-flex align-items-center justify-content-center">
+            <input id="time" type="number">
+        </div>
+        <div class="d-flex justify-content-center mt-3">
+            <button onclick="calculate()" class="btn btn-success">calculate</button>
+        </div>
+        <div id="result" class="d-flex justify-content-center">
+
+        </div>
+
+
+
+
+
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    </body>
+    <script>
+        function calculate(){
+            let pri=document.getElementById("pri").value
+            let rate=document.getElementById("rate").value
+            let time=document.getElementById("time").value
+            let result=document.getElementById("result")
+            result.innerHTML=((pri/rate)* time) / 100 
+        }
+
+    </script>
+</html>

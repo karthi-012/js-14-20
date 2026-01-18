@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Even and Odd Count</title>
+</head>
+<body>
+  <h2>Count of Even and Odd Numbers (1 to 999)</h2>
+  <p id="even"></p>
+  <p id="odd"></p>
+
+  <script>
+    let evenCount = 0;
+    let oddCount = 0;
+
+    for (let i = 1; i <= 999; i++) {
+      if (i % 2 === 0) {
+        evenCount++;
+      } else {
+        oddCount++;
+      }
+    }
+
+    document.getElementById("even").innerText = "Even numbers: " + evenCount;
+    document.getElementById("odd").innerText = "Odd numbers: " + oddCount;
+  </script>
+</body>
+</html>

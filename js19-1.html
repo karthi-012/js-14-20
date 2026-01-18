@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<head>
+  <title>User Input with Callback</title>
+</head>
+<body>
+  <h2>Enter Data and Display via Callback</h2>
+  
+
+  <input type="text" id="userInput" placeholder="Type something here..." />
+  <button onclick="getUserData(displayData)">Submit</button>
+  
+
+  <div id="output"></div>
+  
+  <script>
+
+    function getUserData(callback) {
+      let data = document.getElementById("userInput").value;
+      callback(data);
+    }
+
+
+    function displayData(data) {
+      document.getElementById("output").innerHTML= "You entered: " + data;
+    }
+  </script>
+</body>
+</html>

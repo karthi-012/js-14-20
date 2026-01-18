@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<head>
+  <title>Substring Check Example</title>
+ 
+</head>
+<body>
+  <h1>Check Substring in String</h1>
+  
+  <label for="mainStr">Enter main string:</label><br>
+  <input type="text" id="mainStr"><br>
+  
+  <label for="subStr">Enter substring to check:</label><br>
+  <input type="text" id="subStr"><br>
+  
+  <button onclick="checkSubstring()">Check</button>
+  
+  <div id="result"></div>
+  
+  <script>
+    function checkSubstring() {
+      let str = document.getElementById("mainStr").value;
+      let sub = document.getElementById("subStr").value;
+      let res=document.getElementById("result")
+      
+      if (str.includes(sub)) {
+        res.innerHTML="substring is present"
+      } else {
+        res.innerHTML="substring is not present"
+      }
+    }
+  </script>
+</body>
+</html>

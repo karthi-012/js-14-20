@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Class</title>
+</head>
+<body>
+<script>
+class Book {
+  constructor(type, pages, pageType, author) {
+    this.type = type;
+    this.pages = pages;
+    this.pageType = pageType;
+    this.author = author;
+  }
+  type_of_book() {
+    return this.type;
+  }
+}
+
+const myBook = new Book("Novel", 300, "Glossy", "Karthi");
+document.write("Book Type: " + myBook.type_of_book() + "<br>");
+document.write("Pages: " + myBook.pages + "<br>");
+document.write("Page Type: " + myBook.pageType + "<br>");
+document.write("Author: " + myBook.author);
+</script>
+</body>
+</html>

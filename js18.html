@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation Example</title>
+  <style>
+    form {
+      width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      border: 1px solid black;
+      border-radius: 8px;
+      background: paleturquoise;
+    }
+    input, select {
+      width: 100%;
+      margin: 8px 0;
+      padding: 8px;
+    }
+    .error {
+      color: red;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center;">Task 18: Form Validation</h2>
+  
+  <form id="myForm">
+    <label>Name:</label>
+    <input type="text" id="name" required>
+    <div id="nameError" class="error"></div>
+
+    <label>Email:</label>
+    <input type="text" id="email" required>
+    <div id="emailError" class="error"></div>
+
+    <label>Contact:</label>
+    <input type="text" id="contact" required>
+    <div id="contactError" class="error"></div>
+
+    <label>Age:</label>
+    <input type="number" id="age" required>
+    <div id="ageError" class="error"></div>
+
+    <label>Designation:</label>
+    <input type="text" id="designation" required>
+    <div id="designationError" class="error"></div>
+
+    <label>Date of Birth:</label>
+    <input type="date" id="dob" required>
+    <div id="dobError" class="error"></div>
+
+    <label>Select Files:</label>
+    <input type="file" id="files" multiple required>
+    <div id="fileError" class="error"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+  document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault(); 
+    let valid = true;
+
+    let name = document.getElementById("name").value;
+    let nameRegex = /^[A-Za-z ]{3,}$/;
+    if (!nameRegex.test(name)) {
+      document.getElementById("nameError").innerText = "Enter a valid name (min 3 letters).";
+      valid = false;
+    } else {
+      document.getElementById("nameError").innerText = "";
+    }
+
+    let email = document.getElementById("email").value;
+    let emailRegex = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailRegex.test(email)) {
+      document.getElementById("emailError").innerText = "Enter a valid email.";
+      valid = false;
+    } else {
+      document.getElementById("emailError").innerText = "";
+    }
+
+    let contact = document.getElementById("contact").value;
+    let contactRegex = /^[0-9]{10}$/;
+    if (!contactRegex.test(contact)) {
+      document.getElementById("contactError").innerText = "Enter a valid 10-digit contact number.";
+      valid = false;
+    } else {
+      document.getElementById("contactError").innerText = "";
+    }
+
+    let age = document.getElementById("age").value;
+    if (age < 18 || age > 60) {
+      document.getElementById("ageError").innerText = "Age must be between 18 and 60.";
+      valid = false;
+    } else {
+      document.getElementById("ageError").innerText = "";
+    }
+
+    let designation = document.getElementById("designation").value;
+    if (designation.trim() === "") {
+      document.getElementById("designationError").innerText = "Designation cannot be empty.";
+      valid = false;
+    } else {
+      document.getElementById("designationError").innerText = "";
+    }
+
+    let dob = document.getElementById("dob").value;
+    if (dob === "") {
+      document.getElementById("dobError").innerText = "Please select your DOB.";
+      valid = false;
+    } else {
+      document.getElementById("dobError").innerText = "";
+    }
+
+    let files = document.getElementById("files").files;
+    if (files.length === 0) {
+      document.getElementById("fileError").innerText = "Please select at least one file.";
+      valid = false;
+    } else {
+      document.getElementById("fileError").innerText = "";
+    }
+
+    if (valid) {
+      alert("Form submitted successfully!");
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+  <title>Even Numbers Up to N</title>
+</head>
+<body>
+  <h1>Display Even Numbers Up to N</h1>
+  
+  <div class="container">
+    <label for="num">Enter a number:</label>
+    <input type="number" id="num" min="1">
+    <button onclick="show()">Show Even Numbers</button>
+    
+    <div id="result"></div>
+  </div>
+  
+</body>
+<script>
+    function show() {
+      let n = document.getElementById("num").value;
+      let output = "";
+
+      if (n === "" || n <= 0) {
+        document.getElementById("result").innerHTML = "Please enter a valid positive number.";
+        return;
+      }
+
+      for (let i = 2; i <= n; i += 2) {
+        output += i + " ";
+      }
+
+      document.getElementById("result").innerHTML = "Even numbers up to " + n + ": " + output;
+    }
+  </script>
+</html>

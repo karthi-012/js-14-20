@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Animal Class</title>
+</head>
+<body>
+<script>
+class Animal {
+  constructor(name, gender, disease) {
+    this.name = name;
+    this.gender = gender;
+    this.disease = disease;
+  }
+  walk(){
+     return this.name + " is walking";
+     }
+  eat() {
+     return this.name + " is eating";
+     }
+  climb() {
+     return this.name + " is climbing";
+     }
+}
+
+const myAnimal = new Animal("Monkey", "Male", "None");
+document.write(myAnimal.walk() + "<br>");
+document.write(myAnimal.eat() + "<br>");
+document.write(myAnimal.climb() + "<br>");
+document.write("Gender: " + myAnimal.gender + "<br>");
+document.write("Disease: " + myAnimal.disease);
+</script>
+</body>
+</html>

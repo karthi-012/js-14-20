@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Filter by ID</title>
+</head>
+<body>
+<script>
+const data = [
+  {id: 1, name: "Alice"},
+  {id: 2, name: "Bob"},
+  {id: 3, name: "Charlie"}
+];
+
+const randomId = 2;
+const result = data.find(obj => obj.id === randomId);
+
+if (result) {
+  document.write("Found person: " + result.name + " (ID: " + result.id + ")");
+} else {
+  document.write("No match found");
+}
+</script>
+</body>
+</html>
